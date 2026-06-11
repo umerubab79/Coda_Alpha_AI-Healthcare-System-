@@ -58,7 +58,7 @@ def show_prediction():
     # ==================================
 
     if disease == "Diabetes":
-        
+        st.subheader("🩸 Diabetes Prediction Form")
 
         gender = st.selectbox(
             "Gender",
@@ -201,6 +201,7 @@ def show_prediction():
     # ==================================
 
     elif disease == "Heart Disease":
+        st.subheader("❤️ Heart Disease Prediction Form")
 
         sex = st.selectbox(
             "Sex",
@@ -362,52 +363,79 @@ def show_prediction():
     # ==================================
 
     elif disease == "Breast Cancer":
+        st.subheader("🧬 Breast Cancer Prediction Form")
+        radius_mean = st.number_input("Radius Mean", value=0.0)
+        texture_mean = st.number_input("Texture Mean", value=0.0)
+        perimeter_mean = st.number_input("Perimeter Mean", value=0.0)
+        area_mean = st.number_input("Area Mean", value=0.0)
+        smoothness_mean = st.number_input("Smoothness Mean", value=0.0)
 
-     st.subheader("🧬 Breast Cancer Prediction Form")
+        compactness_mean = st.number_input("Compactness Mean", value=0.0)
+        concavity_mean = st.number_input("Concavity Mean", value=0.0)
+        concave_points_mean = st.number_input("Concave Points Mean", value=0.0)
+        symmetry_mean = st.number_input("Symmetry Mean", value=0.0)
+        fractal_dimension_mean = st.number_input("Fractal Dimension Mean", value=0.0)
 
-    radius_mean = st.number_input("Radius Mean", value=0.0)
-    texture_mean = st.number_input("Texture Mean", value=0.0)
-    perimeter_mean = st.number_input("Perimeter Mean", value=0.0)
-    area_mean = st.number_input("Area Mean", value=0.0)
-    smoothness_mean = st.number_input("Smoothness Mean", value=0.0)
+        radius_se = st.number_input("Radius SE", value=0.0)
+        texture_se = st.number_input("Texture SE", value=0.0)
+        perimeter_se = st.number_input("Perimeter SE", value=0.0)
+        area_se = st.number_input("Area SE", value=0.0)
+        smoothness_se = st.number_input("Smoothness SE", value=0.0)
 
-    # (baaki 25 features tum isi pattern me add kar sakti ho)
+        compactness_se = st.number_input("Compactness SE", value=0.0)
+        concavity_se = st.number_input("Concavity SE", value=0.0)
+        concave_points_se = st.number_input("Concave Points SE", value=0.0)
+        symmetry_se = st.number_input("Symmetry SE", value=0.0)
+        fractal_dimension_se = st.number_input("Fractal Dimension SE", value=0.0)
 
-    if st.button("🔬 Predict Breast Cancer", use_container_width=True):
+        radius_worst = st.number_input("Radius Worst", value=0.0)
+        texture_worst = st.number_input("Texture Worst", value=0.0)
+        perimeter_worst = st.number_input("Perimeter Worst", value=0.0)
+        area_worst = st.number_input("Area Worst", value=0.0)
+        smoothness_worst = st.number_input("Smoothness Worst", value=0.0)
 
-        data = pd.DataFrame([[
-            radius_mean,
-            texture_mean,
-            perimeter_mean,
-            area_mean,
-            smoothness_mean
-        ]])
+        compactness_worst = st.number_input("Compactness Worst", value=0.0)
+        concavity_worst = st.number_input("Concavity Worst", value=0.0)
+        concave_points_worst = st.number_input("Concave Points Worst", value=0.0)
+        symmetry_worst = st.number_input("Symmetry Worst", value=0.0)
+        fractal_dimension_worst = st.number_input("Fractal Dimension Worst", value=0.0)
 
-        pred = cancer_model.predict(data)[0]
-        prob = cancer_model.predict_proba(data)[0]
+        if st.button("🔬 Predict Breast Cancer", use_container_width=True):
 
-        confidence = round(max(prob) * 100, 2)
+            data = pd.DataFrame([[
+                radius_mean, texture_mean, perimeter_mean, area_mean, smoothness_mean,
+                compactness_mean, concavity_mean, concave_points_mean, symmetry_mean, fractal_dimension_mean,
+                radius_se, texture_se, perimeter_se, area_se, smoothness_se,
+                compactness_se, concavity_se, concave_points_se, symmetry_se, fractal_dimension_se,
+                radius_worst, texture_worst, perimeter_worst, area_worst, smoothness_worst,
+                compactness_worst, concavity_worst, concave_points_worst, symmetry_worst, fractal_dimension_worst
+            ]])
 
-        result = "Positive" if pred == 1 else "Negative"
+            pred = cancer_model.predict(data)[0]
+            prob = cancer_model.predict_proba(data)[0]
 
-        risk = get_risk(confidence)
+            confidence = round(max(prob) * 100, 2)
 
-        save_prediction(
-            st.session_state.user[2],
-            patient_name,
-            age,
-            disease,
-            result,
-            confidence,
-            risk
-        )
+            result = "Positive" if pred == 1 else "Negative"
 
-        st.success(f"Prediction Result: {result}")
+            risk = get_risk(confidence)
 
-        col1, col2 = st.columns(2)
+            save_prediction(
+                st.session_state.user[2],
+                patient_name,
+                age,
+                disease,
+                result,
+                confidence,
+                risk
+            )
 
-        with col1:
-            st.metric("Confidence", f"{confidence}%")
+            st.success(f"Prediction Result: {result}")
 
-        with col2:
-            st.metric("Risk Level", risk)
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric("Confidence", f"{confidence}%")
+
+            with col2:
+                st.metric("Risk Level", risk)
