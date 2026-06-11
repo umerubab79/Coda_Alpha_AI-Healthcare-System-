@@ -58,6 +58,7 @@ def show_prediction():
     # ==================================
 
     if disease == "Diabetes":
+        
 
         gender = st.selectbox(
             "Gender",
