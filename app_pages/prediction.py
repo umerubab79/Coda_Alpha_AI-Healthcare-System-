@@ -362,12 +362,51 @@ def show_prediction():
 
     elif disease == "Breast Cancer":
 
-        st.warning(
-            """
-            Breast Cancer Model Ready.
+     st.subheader("🧬 Breast Cancer Prediction Form")
 
-            Professional 30-feature
-            prediction form will be
-            integrated in next version.
-            """
+    radius_mean = st.number_input("Radius Mean", value=0.0)
+    texture_mean = st.number_input("Texture Mean", value=0.0)
+    perimeter_mean = st.number_input("Perimeter Mean", value=0.0)
+    area_mean = st.number_input("Area Mean", value=0.0)
+    smoothness_mean = st.number_input("Smoothness Mean", value=0.0)
+
+    # (baaki 25 features tum isi pattern me add kar sakti ho)
+
+    if st.button("🔬 Predict Breast Cancer", use_container_width=True):
+
+        data = pd.DataFrame([[
+            radius_mean,
+            texture_mean,
+            perimeter_mean,
+            area_mean,
+            smoothness_mean
+        ]])
+
+        pred = cancer_model.predict(data)[0]
+        prob = cancer_model.predict_proba(data)[0]
+
+        confidence = round(max(prob) * 100, 2)
+
+        result = "Positive" if pred == 1 else "Negative"
+
+        risk = get_risk(confidence)
+
+        save_prediction(
+            st.session_state.user[2],
+            patient_name,
+            age,
+            disease,
+            result,
+            confidence,
+            risk
         )
+
+        st.success(f"Prediction Result: {result}")
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.metric("Confidence", f"{confidence}%")
+
+        with col2:
+            st.metric("Risk Level", risk)
